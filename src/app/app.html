@@ -1,0 +1,11 @@
+<!--h1>SISTEMA VENTAS</h1>
+<button (click)="mostrar('categories')">Categorias</button>
+<button (click)="mostrar('listCategories')">LISTA CATEGORIAS</button>
+<button (click)="mostrar('lisProduc')">List PRODUCTOS</button>
+<button (click)="mostrar('regProducto')">Reg Productos</button>
+<app-form-categories *ngIf="vista === 'categories'"></app-form-categories>
+<app-list-categories *ngIf="vista === 'listCategories'"></app-list-categories>
+<app-list-products *ngIf="vista === 'lisProduc'"></app-list-products>
+<app-form-product *ngIf="vista === 'regProducto'"></app-form-product-->
+
+<app-menu></app-menu>

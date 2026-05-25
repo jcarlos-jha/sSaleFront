@@ -1,0 +1,27 @@
+<h2>Crear Categoría</h2>
+
+<form (ngSubmit)="saveCategory()" #form="ngForm">
+
+  <div>
+    <label>Nombre:</label>
+    <input 
+      type="text"
+      name="name"
+      [(ngModel)]="category.name"
+      required
+    />
+  </div>
+
+  <br>
+
+  <button type="submit" [disabled]="loading">
+    {{ loading ? 'Guardando...' : 'Guardar' }}
+  </button>
+
+</form>
+
+<br>
+
+<div *ngIf="message">
+  {{ message }}
+</div>

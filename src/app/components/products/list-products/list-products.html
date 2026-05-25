@@ -1,0 +1,48 @@
+<h2>Lista de Productos</h2>
+
+<!-- Loader -->
+<div *ngIf="loading">
+  <p>Cargando productos...</p>
+</div>
+
+<!-- Tabla -->
+<table *ngIf="!loading && products.length > 0" cellpadding="8">
+  <thead>
+    <tr>
+      <th>vender</th>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Precio Compra</th>
+      <th>Fecha Compra</th>
+      <th>Categoria</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let product of products">
+      <td>
+        <input 
+          type="checkbox" 
+          [checked]="isProductSelected(product)"
+          (change)="onProductSelection(product, $event)">
+      </td>
+      <td>{{ product.id  }}</td>
+      <td>{{ product.description }}</td>
+      <td>{{ product.pricePurchase }}</td>
+      <td>{{ product.datePurchase }}</td>
+      <td>{{ product.categoryResponseDto.name}}</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Sin datos -->
+<div *ngIf="!loading && products.length === 0">
+  <p>No hay productos disponibles</p>
+</div>
+
+<!--button class="btn btn-primary"
+        [disabled]="!hasMultipleSelected()"
+        (click)="goToSaleForm()">
+  Generar Venta
+</button-->
+
+<button (click)="goToSaleForm()">Reg Productos</button>

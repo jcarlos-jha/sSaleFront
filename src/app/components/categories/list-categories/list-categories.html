@@ -1,0 +1,22 @@
+<h2>LIST DE CATEGORIAS</h2>
+<div *ngIf="loading">
+    <p>Cargando Categorias...</p>
+</div>
+<table *ngIf="!loading && categories.length > 0">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let category of categories">
+            <td>{{ category.id }}</td>
+            <td>{{ category.name }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<div *ngIf="!loading && categories.length === 0 ">
+    <p>No hay categorias registradas</p>
+</div>

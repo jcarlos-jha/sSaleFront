@@ -1,0 +1,44 @@
+<h2>REGISTRO PRODUCTO</h2>
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+  <fieldset>
+    <legend>FORMULARIO DE REGISTRO PRODUCTO</legend>
+    <div class="mb-3">
+      <label for="basicInput" class="form-label">Nombre</label>
+      <input
+        type="text"
+        class="form-control"
+        id="description"
+        formControlName="description"
+        placeholder="Descripcion del producto"
+        placeholder="Ingresa tu nombre"
+      >
+    </div>
+
+    <div>
+      <label for="pricePurchase">Precio de compra</label>
+      <input type="number"
+            class="form-control"
+            id="pricePurchase"
+            formControlName="pricePurchase"
+            step="0.01"
+            min="0"
+            required>
+    </div>
+    <div class="mb-3">
+      <label for="datePurchase">Fecha Compra</label>
+      <input type="date"
+  class="form-control"
+  id="datePurchase"
+  formControlName="datePurchase"
+>
+    </div>
+    <div>
+      <app-category-select 
+  (categorySelected)="onCategorySelected($event)">
+</app-category-select>
+    </div>
+  
+    <button type="submit" [disabled]="productForm.invalid">Registrar</button>
+
+  </fieldset>
+</form>
